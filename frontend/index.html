@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes - Simple Note Taking App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">📝</div>
+                <h1>My Notes</h1>
+                <p class="subtitle">Keep your thoughts organized</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- Note Input Section -->
+            <section class="input-section">
+                <h2>Create a New Note</h2>
+                <form id="noteForm" class="note-form">
+                    <div class="form-group">
+                        <label for="noteTitle">Note Title *</label>
+                        <input 
+                            type="text" 
+                            id="noteTitle" 
+                            placeholder="Enter note title..." 
+                            maxlength="100"
+                            required
+                        >
+                        <span class="char-count"><span id="titleCount">0</span>/100</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="noteContent">Note Content *</label>
+                        <textarea 
+                            id="noteContent" 
+                            placeholder="Write your note here..." 
+                            maxlength="1000"
+                            required
+                        ></textarea>
+                        <span class="char-count"><span id="contentCount">0</span>/1000</span>
+                    </div>
+
+                    <button type="submit" id="addNoteBtn" class="btn btn-primary">
+                        <span class="btn-icon">➕</span> Add Note
+                    </button>
+                </form>
+                <div id="errorMessage" class="error-message"></div>
+            </section>
+
+            <!-- Notes Display Section -->
+            <section class="notes-section">
+                <div class="section-header">
+                    <h2>Your Notes <span id="noteCount" class="note-badge">0</span></h2>
+                    <button id="clearAllBtn" class="btn btn-secondary btn-small">Clear All</button>
+                </div>
+                <div id="notesList" class="notes-list">
+                    <div class="empty-state">
+                        <p>📭 No notes yet. Create your first note above!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 My Notes App | Built with ❤️ using Flask & Vanilla JS</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
