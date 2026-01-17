@@ -199,12 +199,21 @@ async function deleteNote(noteId) {
             noteEl.style.pointerEvents = 'none';
         }
         
+        console.log('Deleting note:', noteId, 'URL:', `${API_URL}/notes/${noteId}`);
+        
         const response = await fetch(`${API_URL}/notes/${noteId}`, {
             method: 'DELETE'
         });
         
+        console.log('Delete response status:', response.status, response.ok);
+        
         if (!response.ok) {
-            const error = await response.json();
+            let error;
+            try {
+                error = await response.json();
+            } catch {
+                error = { error: response.statusText };
+            }
             throw new Error(error.error || 'Failed to delete note');
         }
         
@@ -232,18 +241,30 @@ async function handleClearAll() {
     }
     
     try {
+        clearAllBtn.disabled = true;
+        clearAllBtn.textContent = '⏳ Clearing...';
+        
         const response = await fetch(`${API_URL}/notes`);
         const notes = await response.json();
         
-        clearAllBtn.disabled = true;
+        console.log('Clearing', notes.length, 'notes');
         
+        let deletedCount = 0;
         for (const note of notes) {
-            await fetch(`${API_URL}/notes/${note.id}`, {
-                method: 'DELETE'
-            });
+            try {
+                const deleteResponse = await fetch(`${API_URL}/notes/${note.id}`, {
+                    method: 'DELETE'
+                });
+                if (deleteResponse.ok) {
+                    deletedCount++;
+                    console.log('Deleted note:', note.id);
+                }
+            } catch (err) {
+                console.error('Error deleting note:', note.id, err);
+            }
         }
         
-        showSuccess('✅ All notes cleared!');
+        showSuccess(`✅ Cleared ${deletedCount} notes!`);
         await fetchNotes();
         
     } catch (error) {
@@ -251,6 +272,7 @@ async function handleClearAll() {
         showError('❌ Failed to clear all notes: ' + error.message);
     } finally {
         clearAllBtn.disabled = false;
+        clearAllBtn.textContent = 'Clear All';
     }
 }
 
